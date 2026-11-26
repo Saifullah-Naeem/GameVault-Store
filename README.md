@@ -1,70 +1,53 @@
-<div align="center">
+# GameVault Store
 
-# 🎮 GameVault Store
+[![Qt](https://img.shields.io/badge/Qt-6%20%7C%205-41CD52?style=flat-square&logo=qt&logoColor=white)](https://www.qt.io/)
+[![C++](https://img.shields.io/badge/C++-17-00599C?style=flat-square&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C?style=flat-square&logo=cmake&logoColor=white)](https://cmake.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-**A Steam-inspired desktop digital game storefront built with Qt 6 / C++17 and MySQL**
+Desktop digital game storefront built with Qt (C++17) and MySQL. Supports account login and registration, browsing and filtering the game catalog, viewing details and system requirements, wallet top-ups with card validation, atomic cart checkout, an owned-game library, and an admin catalog manager.
 
-[![Qt](https://img.shields.io/badge/Qt-6%20%7C%205-41CD52?style=for-the-badge&logo=qt&logoColor=white)](https://www.qt.io/)
-[![C++](https://img.shields.io/badge/C++-17-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)](https://isocpp.org/)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
-[![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C?style=for-the-badge&logo=cmake&logoColor=white)](https://cmake.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
+## Screenshots
 
-*A full-featured, multi-page PC game store desktop application with layered MVC/service architecture, transactional wallet & cart checkout, admin catalog management, and a responsive Steam-inspired dark theme.*
+### Login and Registration
+Centered sign-in screen backed by the `Users` table with masked password fields, Enter-to-submit handling, role routing (`User` or `Admin`), and new account signup with SHA-256 hashing.
 
-</div>
+![Login and Registration](docs/screenshots/01_login.png)
 
----
+### Storefront Catalog
+Main catalog grid rendered with `GameCardWidget`. Includes real-time search across title, genre, and developer, a genre filter dropdown, live wallet balance, cart item counter, and `IN LIBRARY` badges on already-owned games.
 
-## 📸 Application Screenshots
+![Storefront Catalog](docs/screenshots/02_storefront.png)
 
-### 🏪 Storefront & Catalog Search
-Live search by title/genre/developer, genre filtering, ownership badges (`✓ IN LIBRARY`), wallet balance, and cart count badge.
-![GameVault Storefront](docs/screenshots/02_storefront.png)
+### Game Details — Overview and Screenshots
+Upper section of the scrollable game page displaying cover artwork, pricing, release metadata, synopsis, purchase/cart buttons, and a 2x2 screenshot gallery loaded from bundled Qt resources.
 
-### 🎮 Game Details, Screenshots, Requirements & Reviews
-Responsive scrollable detail view featuring cover art, metadata, 2×2 screenshot gallery, system requirements, and community reviews.
-![Game Details Top](docs/screenshots/03_game_details.png)
+![Game Details Overview](docs/screenshots/03_game_details.png)
+
+### Game Details — System Requirements and Reviews
+Lower section of the game page containing minimum and recommended hardware specifications alongside player reviews loaded from the `Reviews` table.
+
 ![Game Details Requirements and Reviews](docs/screenshots/03b_game_details_reqs.png)
 
-### 🛒 User Hub — Shopping Cart & Game Library
-Split workspace with live cart total, item removal, atomic checkout, and owned-game library cards with launch support.
-![User Hub](docs/screenshots/05_user_hub.png)
+### Cart and Personal Library
+Split workspace where customers review cart items, see the live checkout total, remove individual titles, run atomic single-transaction checkout, and browse purchased games in their library.
 
-<details>
-<summary>📷 View Login, Billing & Admin Console Screenshots</summary>
+![Cart and Personal Library](docs/screenshots/05_user_hub.png)
 
-#### 🔐 Login & Sign Up
-![Login Screen](docs/screenshots/01_login.png)
+### Wallet Top-Up (Billing)
+Wallet funding view that validates cardholder name format, 16-digit Luhn checksum, `MM/YY` expiry date, and 3-digit CVV before crediting `WalletBalance` and recording the transaction.
 
-#### 💳 Add Wallet Funds (Luhn + Expiry + CVV Validation)
-![Billing Screen](docs/screenshots/04_billing.png)
+![Wallet Top-Up](docs/screenshots/04_billing.png)
 
-#### ⚙️ Admin Catalog Console (Add / Edit / Delete Games)
-![Admin Console](docs/screenshots/06_admin_panel.png)
+### Admin Catalog Console
+Admin view listing all catalog entries in a sortable table with actions to create, edit, or delete games via `GameEditorDialog`.
 
-</details>
+![Admin Catalog Console](docs/screenshots/06_admin_panel.png)
 
----
+## Architecture
 
-## ✨ Key Features
-
-| Feature | Details |
-|---|---|
-| 🔐 **Authentication** | Login & registration with SHA-256 password hashing (plus legacy seed compatibility) and role-based routing (`User` / `Admin`). |
-| 🏪 **Storefront Grid** | Responsive scrollable `GameCardWidget` grid with live search, genre filter combo box, and `✓ IN LIBRARY` ownership indicators. |
-| 🎮 **Game Details** | Full description, developer/publisher/release metadata, 4-image gallery, minimum/recommended specs, and `Reviews` feed. |
-| 🛒 **Cart & Atomic Checkout** | Add to cart (duplicate/ownership guarded), remove/clear items, and single-transaction checkout updating `Users`, `Transactions`, and `User_Licenses`. |
-| 📚 **Personal Library** | Visual card grid of purchased titles with purchase dates and game launch trigger. |
-| 💳 **Wallet Billing** | Cardholder name regex, 16-digit **Luhn checksum**, `MM/YY` expiry check, and 3-digit CVV validation before crediting `WalletBalance`. |
-| ⚙️ **Admin Console** | Full catalog table with modal `GameEditorDialog` for creating/editing game entries and safe deletion with FK protection. |
-| 🌑 **Steam-Inspired Dark UI** | Clean QSS stylesheet (`assets/styles/theme.qss`) and responsive Qt layouts across all 6 pages. |
-
----
-
-## 🏗️ Project Architecture
-
-GameVault Store separates **UI**, **Business Services**, **Database Connection**, and **Domain Models** cleanly:
+The codebase separates UI widgets, domain services, database access, and plain data models:
 
 ```mermaid
 flowchart LR
@@ -77,78 +60,69 @@ flowchart LR
 ```
 GameVault-Store/
 ├── src/
-│   ├── main.cpp                      # Application bootstrap & QSS loader
+│   ├── main.cpp                      # Entry point and QSS theme loader
 │   ├── models/
-│   │   ├── Game.h                    # Game catalog entity
-│   │   ├── User.h                    # Authenticated session entity
-│   │   └── Review.h                  # Review, CartItem, LibraryItem structs
+│   │   ├── Game.h                    # Game catalog struct
+│   │   ├── User.h                    # Authenticated user session struct
+│   │   └── Review.h                  # Review, CartItem, and LibraryItem structs
 │   ├── database/
-│   │   ├── DatabaseManager.h/.cpp    # Singleton MySQL connection (env + config.ini)
+│   │   └── DatabaseManager.h/.cpp    # Singleton MySQL connection wrapper
 │   ├── services/
-│   │   ├── AuthService.h/.cpp        # Login, signup, SHA-256 hashing, wallet lookup
-│   │   ├── StoreService.h/.cpp       # Catalog, search, cart, atomic checkout, library, reviews
-│   │   ├── BillingService.h/.cpp     # Luhn/expiry/CVV validation & wallet top-up
-│   │   └── AdminService.h/.cpp       # Admin CRUD operations on Games
+│   │   ├── AuthService.h/.cpp        # Login, signup, SHA-256 hashing, wallet refresh
+│   │   ├── StoreService.h/.cpp       # Search, cart management, checkout, library, reviews
+│   │   ├── BillingService.h/.cpp     # Luhn/expiry/CVV checks and wallet top-up
+│   │   └── AdminService.h/.cpp       # Catalog CRUD operations
 │   └── ui/
-│       ├── MainWindow.h/.cpp/.ui     # 6-page stacked UI controller
-│       ├── GameCardWidget.h/.cpp     # Reusable card component for Storefront & Library
-│       └── GameEditorDialog.h/.cpp   # Modal Add/Edit game dialog for Admins
+│       ├── MainWindow.h/.cpp/.ui     # Stacked main window controller
+│       ├── GameCardWidget.h/.cpp     # Reusable storefront/library card widget
+│       └── GameEditorDialog.h/.cpp   # Modal game editor for admins
 ├── assets/
-│   ├── styles/theme.qss              # Steam-inspired dark stylesheet
-│   └── images/Games_FrontPage/       # 50 bundled cover & screenshot assets
+│   ├── styles/theme.qss              # Dark theme stylesheet
+│   └── images/Games_FrontPage/       # Bundled cover art and screenshots
 ├── database/
-│   └── schema.sql                    # Full MySQL schema + seed data
-├── tests/
-│   └── test_billing.cpp              # Unit tests for card validation & password hashing
+│   └── schema.sql                    # PureGameStorefrontDB schema and seed data
 ├── docs/
 │   └── screenshots/                  # Application screenshots
+├── tests/
+│   └── test_billing.cpp              # Billing validation and password hashing tests
 ├── CMakeLists.txt
 ├── resources.qrc
-├── config.ini.example
 ├── LICENSE
 └── README.md
 ```
 
----
+## Database Schema
 
-## 🗄️ Database Schema
-
-Database name: `PureGameStorefrontDB` ([`database/schema.sql`](database/schema.sql))
+Schema file: [`database/schema.sql`](database/schema.sql) (database name: `PureGameStorefrontDB`).
 
 | Table | Purpose |
 |---|---|
-| `Users` | User accounts (`UserID`, `Username`, `PasswordHash`, `Role`, `WalletBalance`) |
-| `Games` | Catalog metadata, pricing, descriptions, resource paths, and system specs |
-| `Shopping_Cart` | Active per-user shopping cart items |
-| `User_Licenses` | Purchased game ownership records (`UNIQUE(UserID, GameID)`) |
-| `Transactions` | Wallet top-up and purchase ledger |
-| `Reviews` | User game reviews and recommendation flags |
+| `Users` | Accounts (`UserID`, `Username`, `PasswordHash`, `Role`, `WalletBalance`) |
+| `Games` | Titles, genres, pricing, descriptions, resource paths, and system requirements |
+| `Shopping_Cart` | Per-user queued items awaiting checkout |
+| `User_Licenses` | Purchased ownership records with `UNIQUE(UserID, GameID)` |
+| `Transactions` | Wallet top-up and checkout ledger |
+| `Reviews` | User reviews and recommendation flags |
 | `Wishlist` | Saved wishlist entries |
 
----
-
-## ⚙️ Prerequisites & Build
+## Build and Run
 
 ### 1. Install Dependencies (Ubuntu / Debian)
 ```bash
 sudo apt update
 sudo apt install cmake g++ qt6-base-dev libqt6sql6-mysql mysql-server
 ```
-*(Qt 5 is also supported via `qtbase5-dev` and `libqt5sql5-mysql`.)*
+Qt 5 is also supported (`qtbase5-dev` and `libqt5sql5-mysql`).
 
-### 2. Import the Database Schema
+### 2. Import the Database
 ```bash
 mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS PureGameStorefrontDB;"
 mysql -u root -p PureGameStorefrontDB < database/schema.sql
 ```
 
 ### 3. Configure Database Credentials
-Never hardcode credentials in source files. Either copy `config.ini.example` to `config.ini` in the working/build directory:
-```bash
-cp config.ini.example config.ini
-# Edit config.ini with your MySQL username & password
-```
-Or pass environment variables at runtime:
+Credentials are read from environment variables (or an optional gitignored `config.ini` in the runtime directory):
+
 ```bash
 export GAMEVAULT_DB_HOST=127.0.0.1
 export GAMEVAULT_DB_PORT=3306
@@ -157,7 +131,7 @@ export GAMEVAULT_DB_USER=root
 export GAMEVAULT_DB_PASS=your_mysql_password
 ```
 
-### 4. Build & Run Tests
+### 4. Build and Run Tests
 ```bash
 mkdir -p build && cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
@@ -165,16 +139,14 @@ cmake --build . --parallel
 ctest --output-on-failure
 ```
 
-### 5. Launch the App
+### 5. Launch
 ```bash
 ./GameVaultStore
 ```
 
----
+## Seeded Demo Accounts
 
-## 🔑 Seeded Demo Accounts
-
-From [`database/schema.sql`](database/schema.sql):
+Included in [`database/schema.sql`](database/schema.sql):
 
 | Role | Username | Password |
 |---|---|---|
@@ -182,18 +154,8 @@ From [`database/schema.sql`](database/schema.sql):
 | Customer | `falcon@Falcon` | `user_hash_123` |
 | Customer | `casual_buyer` | `user_hash_456` |
 
-> Note: Newly created accounts via **Create New Account** automatically store SHA-256 password hashes; legacy seeded demo accounts remain compatible for quick testing.
+Newly registered accounts store SHA-256 password hashes; legacy seed rows remain accepted for demo login.
 
----
+## License
 
-## 📄 License
-
-Licensed under the [MIT License](LICENSE).
-
----
-
-<div align="center">
-
-Built by **Saifullah Naeem** ([@Saifullah-Naeem](https://github.com/Saifullah-Naeem))
-
-</div>
+[MIT](LICENSE)
