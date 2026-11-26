@@ -1,4 +1,6 @@
-/* GameVault Store - Steam-Inspired Dark Theme */
+/* ============================================================================
+   GameVault Store — Steam-Inspired Dark Theme
+   ============================================================================ */
 
 QMainWindow, QDialog {
     background-color: #1b2838;
@@ -8,208 +10,304 @@ QMainWindow, QDialog {
 QWidget {
     background-color: #1b2838;
     color: #c6d4df;
-    font-family: "Segoe UI", Arial, sans-serif;
+    font-family: "Segoe UI", "Inter", "Ubuntu", Arial, sans-serif;
     font-size: 13px;
 }
 
-/* ── Buttons ── */
+/* ── Top Navigation Header Bars ──────────────────────────────────────────── */
+QFrame#header_store,
+QFrame#header_admin,
+QFrame#header_details,
+QFrame#header_hub {
+    background-color: #171a21;
+    border-bottom: 1px solid #2a475e;
+}
+
+QLabel#lbl_brand,
+QLabel#lbl_admin_title,
+QLabel#lbl_hub_title {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    background: transparent;
+}
+
+/* ── Auth & Billing Center Cards ─────────────────────────────────────────── */
+QFrame#login_container,
+QFrame#frame_billing,
+QFrame#frame_cart,
+QFrame#frame_library {
+    background-color: #213447;
+    border: 1px solid #355570;
+    border-radius: 12px;
+}
+
+QLabel#lbl_login_title {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    background: transparent;
+}
+
+QLabel#lbl_login_subtitle {
+    color: #66c0f4;
+    font-size: 13px;
+    background: transparent;
+}
+
+QLabel#lbl_billing_title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    background: transparent;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
 QPushButton {
-    background-color: #4c6b8a;
+    background-color: #3d6b8e;
     color: #ffffff;
     border: none;
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 8px 16px;
     font-weight: bold;
     font-size: 13px;
-    min-height: 30px;
+    min-height: 20px;
 }
+
 QPushButton:hover {
     background-color: #66c0f4;
-    color: #000000;
-}
-QPushButton:pressed {
-    background-color: #417a9b;
-    color: #ffffff;
-}
-QPushButton:disabled {
-    background-color: #3d3d3f;
-    color: #808080;
+    color: #0f1923;
 }
 
-/* ── Line Edits ── */
-QLineEdit {
-    background-color: #316282;
+QPushButton:pressed {
+    background-color: #2f5573;
+    color: #ffffff;
+}
+
+QPushButton:disabled {
+    background-color: #2a3642;
+    color: #67707b;
+}
+
+/* Primary Action / Green Steam Purchase Accent */
+QPushButton#btn_purchase,
+QPushButton#btn_confirm_payment,
+QPushButton#btn_checkout,
+QPushButton#btn_add_funds_p2,
+QPushButton#btn_add_funds_p4,
+QPushButton#btn_admin_add {
+    background-color: #5ba32b;
+    color: #ffffff;
+}
+
+QPushButton#btn_purchase:hover,
+QPushButton#btn_confirm_payment:hover,
+QPushButton#btn_checkout:hover,
+QPushButton#btn_add_funds_p2:hover,
+QPushButton#btn_add_funds_p4:hover,
+QPushButton#btn_admin_add:hover {
+    background-color: #6cc034;
+    color: #ffffff;
+}
+
+/* Login Primary CTA */
+QPushButton#btn_login {
+    background-color: #1a9fff;
+    color: #ffffff;
+    min-height: 26px;
+}
+
+QPushButton#btn_login:hover {
+    background-color: #4cb5ff;
+    color: #0f1923;
+}
+
+/* Secondary / Ghost CTA */
+QPushButton#btn_signup,
+QPushButton#btn_back_to_page,
+QPushButton#btn_back_from_billing,
+QPushButton#btn_to_store {
+    background-color: #2a475e;
     border: 1px solid #4c7894;
-    border-radius: 3px;
-    padding: 6px 10px;
+    color: #c6d4df;
+}
+
+QPushButton#btn_signup:hover,
+QPushButton#btn_back_to_page:hover,
+QPushButton#btn_back_from_billing:hover,
+QPushButton#btn_to_store:hover {
+    background-color: #3d6b8e;
+    color: #ffffff;
+}
+
+/* Destructive Actions */
+QPushButton#btn_remove_selected,
+QPushButton#btn_clear_all,
+QPushButton#btn_delete_game,
+QPushButton#btn_logout_p2,
+QPushButton#btn_logout_admin,
+QPushButton#btn_logout_p6 {
+    background-color: #9e3229;
+    color: #ffffff;
+}
+
+QPushButton#btn_remove_selected:hover,
+QPushButton#btn_clear_all:hover,
+QPushButton#btn_delete_game:hover,
+QPushButton#btn_logout_p2:hover,
+QPushButton#btn_logout_admin:hover,
+QPushButton#btn_logout_p6:hover {
+    background-color: #c94035;
+    color: #ffffff;
+}
+
+/* ── Line Edits & SpinBoxes ──────────────────────────────────────────────── */
+QLineEdit, QDoubleSpinBox {
+    background-color: #16202d;
+    border: 1px solid #3d5a73;
+    border-radius: 4px;
+    padding: 7px 10px;
     color: #ffffff;
     selection-background-color: #66c0f4;
-    selection-color: #000000;
-    font-size: 13px;
-    min-height: 28px;
-}
-QLineEdit:focus {
-    border: 2px solid #66c0f4;
-    background-color: #3a7097;
-}
-QLineEdit::placeholder {
-    color: #8ba5b8;
+    selection-color: #0f1923;
+    min-height: 22px;
 }
 
-/* ── Labels ── */
+QLineEdit:focus, QDoubleSpinBox:focus {
+    border: 2px solid #66c0f4;
+    background-color: #1c2a3b;
+}
+
+/* ── Labels ──────────────────────────────────────────────────────────────── */
 QLabel {
     color: #c6d4df;
     background: transparent;
 }
 
-/* ── Tables ── */
+QLabel#lbl_wallet_p2,
+QLabel#lbl_wallet_p4,
+QLabel#lbl_wallet_p6 {
+    color: #a4d007;
+    font-weight: bold;
+    font-size: 13px;
+    background-color: #263621;
+    border: 1px solid #466927;
+    border-radius: 4px;
+    padding: 5px 10px;
+}
+
+QLabel#lbl_detail_price {
+    color: #a4d007;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+QLabel#lbl_total_cart {
+    color: #a4d007;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ── Tables ──────────────────────────────────────────────────────────────── */
 QTableWidget, QTableView {
-    background-color: #2a475e;
+    background-color: #16202d;
     alternate-background-color: #1b2838;
     color: #c6d4df;
-    gridline-color: #4c7894;
-    border: 1px solid #4c7894;
-    border-radius: 3px;
-    selection-background-color: #66c0f4;
-    selection-color: #000000;
+    gridline-color: #2a475e;
+    border: 1px solid #355570;
+    border-radius: 6px;
+    selection-background-color: #3d6b8e;
+    selection-color: #ffffff;
 }
+
 QTableWidget::item, QTableView::item {
-    padding: 6px;
+    padding: 6px 10px;
     border: none;
 }
-QTableWidget::item:selected, QTableView::item:selected {
-    background-color: #66c0f4;
-    color: #000000;
-}
+
 QHeaderView::section {
-    background-color: #4c6b8a;
+    background-color: #2a475e;
     color: #ffffff;
-    padding: 8px;
+    padding: 8px 10px;
     border: none;
     font-weight: bold;
     font-size: 12px;
 }
 
-/* ── ScrollBar ── */
-QScrollBar:vertical {
+/* ── ScrollAreas & ScrollBars ────────────────────────────────────────────── */
+QScrollArea {
     background-color: #1b2838;
+    border: none;
+}
+
+QScrollBar:vertical {
+    background-color: #16202d;
     width: 10px;
     border-radius: 5px;
     margin: 0;
 }
+
 QScrollBar::handle:vertical {
-    background-color: #4c7894;
+    background-color: #3d6b8e;
     border-radius: 5px;
-    min-height: 20px;
+    min-height: 24px;
 }
+
 QScrollBar::handle:vertical:hover {
     background-color: #66c0f4;
 }
-QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
-QScrollBar:horizontal {
-    background-color: #1b2838;
-    height: 10px;
-    border-radius: 5px;
-}
-QScrollBar::handle:horizontal {
-    background-color: #4c7894;
-    border-radius: 5px;
-}
-QScrollBar::handle:horizontal:hover { background-color: #66c0f4; }
-QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
 
-/* ── ComboBox ── */
-QComboBox {
-    background-color: #2a475e;
-    border: 1px solid #4c7894;
-    border-radius: 3px;
-    padding: 6px 10px;
-    color: #c6d4df;
-    min-height: 28px;
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
 }
-QComboBox:hover { border-color: #66c0f4; }
+
+/* ── ComboBox ────────────────────────────────────────────────────────────── */
+QComboBox {
+    background-color: #16202d;
+    border: 1px solid #3d5a73;
+    border-radius: 4px;
+    padding: 6px 10px;
+    color: #ffffff;
+    min-height: 22px;
+}
+
+QComboBox:hover {
+    border-color: #66c0f4;
+}
+
 QComboBox::drop-down {
     border: none;
-    width: 20px;
+    width: 24px;
 }
+
 QComboBox QAbstractItemView {
-    background-color: #2a475e;
-    color: #c6d4df;
-    selection-background-color: #66c0f4;
-    selection-color: #000;
+    background-color: #213447;
+    color: #ffffff;
+    selection-background-color: #3d6b8e;
     border: 1px solid #4c7894;
 }
 
-/* ── Frames ── */
-QFrame {
-    background-color: #1b2838;
-}
-
-/* ── TextBrowser / TextEdit ── */
+/* ── TextBrowsers & PlainTextEdit ────────────────────────────────────────── */
 QTextBrowser, QTextEdit, QPlainTextEdit {
-    background-color: #2a475e;
+    background-color: #213447;
     color: #c6d4df;
-    border: 1px solid #4c7894;
-    border-radius: 3px;
-    padding: 8px;
+    border: 1px solid #355570;
+    border-radius: 8px;
+    padding: 10px;
     selection-background-color: #66c0f4;
-    selection-color: #000;
+    selection-color: #0f1923;
 }
 
-/* ── Menu ── */
-QMenuBar {
+QMessageBox {
+    background-color: #213447;
+}
+
+QMessageBox QLabel {
+    color: #c6d4df;
+}
+
+QStatusBar {
     background-color: #171a21;
-    color: #c6d4df;
-}
-QMenuBar::item:selected { background-color: #2a475e; }
-QMenu {
-    background-color: #2a475e;
-    color: #c6d4df;
-    border: 1px solid #4c7894;
-}
-QMenu::item:selected { background-color: #66c0f4; color: #000; }
-
-/* ── StackedWidget / Pages ── */
-QStackedWidget { background-color: #1b2838; }
-
-/* ── MessageBox ── */
-QMessageBox { background-color: #2a475e; }
-QMessageBox QLabel { color: #c6d4df; }
-
-/* ── Progress Bar ── */
-QProgressBar {
-    background-color: #2a475e;
-    border: 1px solid #4c7894;
-    border-radius: 4px;
-    text-align: center;
-    color: #fff;
-}
-QProgressBar::chunk {
-    background-color: #66c0f4;
-    border-radius: 4px;
-}
-
-/* ── TabWidget ── */
-QTabWidget::pane {
-    border: 1px solid #4c7894;
-    background-color: #2a475e;
-}
-QTabBar::tab {
-    background-color: #1b2838;
-    color: #8ba5b8;
-    padding: 8px 16px;
-    border-top-left-radius: 3px;
-    border-top-right-radius: 3px;
-}
-QTabBar::tab:selected {
-    background-color: #2a475e;
-    color: #66c0f4;
-    border-bottom: 2px solid #66c0f4;
-}
-QTabBar::tab:hover { color: #c6d4df; }
-
-/* ── Read-only fields ── */
-QLineEdit[readOnly="true"] {
-    background-color: #1e3448;
-    color: #8ba5b8;
+    color: #8f98a0;
+    font-size: 11px;
 }

@@ -1,24 +1,22 @@
-#include "mainwindow.h"
+#include "ui/MainWindow.h"
+
 #include <QApplication>
 #include <QFile>
-#include <QIcon>
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
-    a.setApplicationName("GameVault Store");
-    a.setApplicationVersion("1.0.0");
-    a.setOrganizationName("Saifullah Naeem");
+    QApplication app(argc, argv);
+    app.setApplicationName("GameVault Store");
+    app.setApplicationVersion("1.1.0");
+    app.setOrganizationName("Saifullah Naeem");
 
-    // Load Steam-inspired dark theme
     QFile styleFile(":/assets/styles/theme.qss");
     if (styleFile.open(QFile::ReadOnly)) {
-        a.setStyleSheet(QLatin1String(styleFile.readAll()));
+        app.setStyleSheet(QLatin1String(styleFile.readAll()));
         styleFile.close();
     }
 
-    MainWindow w;
-    w.setWindowTitle("GameVault Store");
-    w.show();
-    return a.exec();
+    MainWindow window;
+    window.show();
+    return app.exec();
 }

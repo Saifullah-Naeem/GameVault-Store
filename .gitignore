@@ -1,53 +1,36 @@
-# Build directories
+# Build artifacts
 build/
-Build/
-*.pro.user
-
-# CMake
-CMakeCache.txt
-CMakeFiles/
-cmake_install.cmake
-Makefile
-CPack*.cmake
-_CPack_Packages/
-install_manifest.txt
-
-# Qt / MOC generated
-moc_*.cpp
-moc_*.h
-qrc_*.cpp
-ui_*.h
-*.autosave
-
-# IDE specific
-.qtcreator/
-.vs/
-.vscode/
-*.user
-*.creator.user
-
-# Compiled binaries
-*.exe
-*.out
-*.app
-*.dll
-*.so
-*.dylib
+cmake-build-*/
 *.o
-*.obj
+*.so
 *.a
-*.lib
+*.dll
+*.exe
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
 
-# Logs
+# Qt Creator & IDEs
+CMakeLists.txt.user
+CMakeLists.txt.user.*
+.qtc_clangd/
+.vscode/
+.idea/
+compile_commands.json
 *.log
 
-# macOS
-.DS_Store
-
-# Windows
-Thumbs.db
-desktop.ini
-
-# Credentials - never commit these
+# Local credentials & env
+config.ini
 .env
-secrets.h
+*.env.local
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Original local project artifacts (kept outside git repo)
+/Digital_Gamestore/
+/Database.sql
+/Games_FrontPage/
+/*.pptx
+/*.pdf
