@@ -1,0 +1,53 @@
+# Build directories
+build/
+Build/
+*.pro.user
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+CPack*.cmake
+_CPack_Packages/
+install_manifest.txt
+
+# Qt / MOC generated
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+ui_*.h
+*.autosave
+
+# IDE specific
+.qtcreator/
+.vs/
+.vscode/
+*.user
+*.creator.user
+
+# Compiled binaries
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.a
+*.lib
+
+# Logs
+*.log
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Credentials - never commit these
+.env
+secrets.h
